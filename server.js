@@ -47,8 +47,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const isProd = process.env.NODE_ENV === 'production';
+const sessionSecret = process.env.SESSION_SECRET;
+if (isProd && !sessionSecret) {
+  logger.error('SESSION_SECRET must be set in production');
+  throw new Error('SESSION_SECRET is required in production');
+}
+
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'stayred-dev-secret-change-in-prod',
+  secret: sessionSecret || 'stayred-dev-secret-change-in-prod',
   resave: false,
   saveUninitialized: false,
   cookie: {

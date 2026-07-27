@@ -5,6 +5,16 @@ const { logger } = require('../middleware/logger');
 const EMAIL_MAX_LENGTH = 100;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function maskEmail(email) {
+  if (!email || typeof email !== 'string') return '';
+  const parts = email.split('@');
+  if (parts.length !== 2) return '';
+  const local = parts[0];
+  const domain = parts[1];
+  if (local.length <= 2) return `***@${domain}`;
+  return `${local[0]}***${local.slice(-1)}@${domain}`;
+}
+
 async function resetEmail({ userId, currentPassword, newEmail }) {
   if (!currentPassword || !newEmail) {
     const err = new Error('Current password and new email are required.');
@@ -52,11 +62,11 @@ async function resetEmail({ userId, currentPassword, newEmail }) {
   if (!updated) {
     const err = new Error('Failed to update email due to server error.');
     err.status = 500;
-    logger.error({ userId: user.id, newEmail }, 'email-reset:update-failed');
+    logger.error({ userId: user.id, email: maskEmail(newEmail) }, 'email-reset:update-failed');
     throw err;
   }
 
-  logger.info({ userId: user.id, newEmail }, 'email-reset:updated');
+  logger.info({ userId: user.id, email: maskEmail(newEmail) }, 'email-reset:updated');
   return updated;
 }
 

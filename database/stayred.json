@@ -2,10 +2,138 @@
   "users": [
     {
       "id": 1,
-      "name": "anu",
-      "email": "anu_shaji@epam.com",
-      "password": "$2a$10$B3prxaiCm6F3CQ4QSh.e0OKtG1.lQX/tC0KaEyAaV9Xi314pBQxa6",
-      "created_at": "2026-07-11 04:37:15"
+      "name": "Reset Flow User",
+      "email": "updated_reset_1784926258505_5360@test.com",
+      "password": "$2a$10$ig2IqnxEdAtJJRMoRR3nOeop8WKZ.sVsV9D0vmzzacNAOUz.i/fAm",
+      "created_at": "2026-07-24 20:50:58",
+      "updated_at": "2026-07-24 20:50:58"
+    },
+    {
+      "id": 2,
+      "name": "Reset Flow User",
+      "email": "reset_1784926258684_7125@test.com",
+      "password": "$2a$10$UrE1danq2Kc/7YSlDFB9DOfok4G1qPLd3VM7REiR21h.Su4I1Dz/K",
+      "created_at": "2026-07-24 20:50:58"
+    },
+    {
+      "id": 3,
+      "name": "Reset Flow User",
+      "email": "reset_1784926258852_3259@test.com",
+      "password": "$2a$10$1Uva/DVhlnQM5IjTZLGl6uqBqV6EQ5NBsb3xl1yy8QfVidkcSS5oC",
+      "created_at": "2026-07-24 20:50:58"
+    },
+    {
+      "id": 4,
+      "name": "Reset Flow User",
+      "email": "reset_1784926258852_2520@test.com",
+      "password": "$2a$10$oW3Kxk8nlXW9e2PQTTDPvOQa.Bm.a/yXcZCzamiXW/gn3QyT2Qo26",
+      "created_at": "2026-07-24 20:50:58"
+    },
+    {
+      "id": 5,
+      "name": "Reset Flow User",
+      "email": "reset_1784926259062_5188@test.com",
+      "password": "$2a$10$ERgpO9Xn0QXBUNV2XkFEo.EVUpThyLa39AZ03Xy4ZN1msUMjLV11m",
+      "created_at": "2026-07-24 20:50:59"
+    },
+    {
+      "id": 6,
+      "name": "Test User",
+      "email": "user_1784926294263@test.com",
+      "password": "$2a$10$m1QKzG6YqyTf5ExDsokA9u4SO5n1a8GeVMD4N2Gw3LBb5XQpfEvvK",
+      "created_at": "2026-07-24 20:51:34"
+    },
+    {
+      "id": 7,
+      "name": "First",
+      "email": "user_1784926294353@test.com",
+      "password": "$2a$10$3m2p2afab9oDRYiWokHy6eqU6hJCKvzNUzcqYHupK3K.HBJbnv34i",
+      "created_at": "2026-07-24 20:51:34"
+    },
+    {
+      "id": 8,
+      "name": "Login User",
+      "email": "user_1784926294412@test.com",
+      "password": "$2a$10$OrZpu9JauxI9ZNn6HGdou.sYrWL.oK/iAIt5ZLNJ30H4TnwFNoHca",
+      "created_at": "2026-07-24 20:51:34"
+    },
+    {
+      "id": 9,
+      "name": "User",
+      "email": "user_1784926294523@test.com",
+      "password": "$2a$10$UabsDjT8iD8g.Ceiy/zx/ujn68yf19TS4WJddk4x/GyCaAXftqo7W",
+      "created_at": "2026-07-24 20:51:34"
+    },
+    {
+      "id": 10,
+      "name": "Booking User",
+      "email": "buser_1784926294641@test.com",
+      "password": "$2a$10$xRZmYQFwcnML08LsmrXgk.UJskjRTaENgybp4FEbAFjzbVLY0oTUO",
+      "created_at": "2026-07-24 20:51:34"
+    },
+    {
+      "id": 11,
+      "name": "Booking User",
+      "email": "buser_1784926294761@test.com",
+      "password": "$2a$10$dcwfshhFRr9nmDFL.aNph.g88LCN3WBKEVWTaEp0Y9aLLH09j2ESK",
+      "created_at": "2026-07-24 20:51:34"
+    },
+    {
+      "id": 12,
+      "name": "Booking User",
+      "email": "buser_1784926294870@test.com",
+      "password": "$2a$10$4XPYcljE4OW3hwEpvLCvT.ZNpyr8dtz0qSoO8YiGFFzw.Ji3N6g1S",
+      "created_at": "2026-07-24 20:51:34"
+    },
+    {
+      "id": 13,
+      "name": "Booking User",
+      "email": "buser_1784926294979@test.com",
+      "password": "$2a$10$uMjHL2rLQltWF6TXjqX8j.a1MBQDZp68LsoqL3YP5q0RioioBsSZe",
+      "created_at": "2026-07-24 20:51:35"
+    },
+    {
+      "id": 14,
+      "name": "Booking User",
+      "email": "buser_1784926295089@test.com",
+      "password": "$2a$10$kKmH5N9zJ.PIpWgAPEebM.4wynmm3u44.1HPNHBx./9vhSwG8rhuu",
+      "created_at": "2026-07-24 20:51:35"
+    },
+    {
+      "id": 15,
+      "name": "Reset Flow User",
+      "email": "updated_reset_1784926295266_877@test.com",
+      "password": "$2a$10$FWjOZaYstvG3H8s.ZuYBr.huyt/pnAZc6s0fo4VXOqvl.ssuqWr0e",
+      "created_at": "2026-07-24 20:51:35",
+      "updated_at": "2026-07-24 20:51:35"
+    },
+    {
+      "id": 16,
+      "name": "Reset Flow User",
+      "email": "reset_1784926295441_1023@test.com",
+      "password": "$2a$10$n06g6ZZoyeYDYkINhg3x0ee8PPOdyjppHX6rcZxFTSG39jhf6yrb.",
+      "created_at": "2026-07-24 20:51:35"
+    },
+    {
+      "id": 17,
+      "name": "Reset Flow User",
+      "email": "reset_1784926295598_25@test.com",
+      "password": "$2a$10$uAilkAD/qTjTqV.IkMeXHuv/Vq0goztYMM6SFq8As1vO9zpr.AHDK",
+      "created_at": "2026-07-24 20:51:35"
+    },
+    {
+      "id": 18,
+      "name": "Reset Flow User",
+      "email": "reset_1784926295598_5843@test.com",
+      "password": "$2a$10$8j1lAttS5bACAtgmVb10AORBWxMj1wTnYnWC6Hn2SQxVWuM9W8h1a",
+      "created_at": "2026-07-24 20:51:35"
+    },
+    {
+      "id": 19,
+      "name": "Reset Flow User",
+      "email": "reset_1784926295820_7897@test.com",
+      "password": "$2a$10$nbgb1snltcL4F30vx.JvsulRKbeHLwlThmMILbVjTFkHVUO/MZFve",
+      "created_at": "2026-07-24 20:51:35"
     }
   ],
   "hotels": [
@@ -113,25 +241,42 @@
   "bookings": [
     {
       "id": 1,
-      "booking_ref": "SR-2BDCDF91",
-      "user_id": 1,
-      "hotel_id": 3,
-      "guest_name": "anu",
-      "check_in": "2026-07-16",
-      "check_out": "2026-07-29",
-      "guests": 1,
-      "total_price": 5330,
+      "booking_ref": "SR-43DEDEAD",
+      "user_id": 10,
+      "hotel_id": 1,
+      "guest_name": "Jane Doe",
+      "check_in": "2064-07-16",
+      "check_out": "2064-07-20",
+      "guests": 2,
+      "total_price": 1280,
       "status": "confirmed",
-      "created_at": "2026-07-11 04:38:15",
-      "hotel_name": "Tokyo Imperial Palace Hotel",
-      "hotel_location": "Tokyo",
-      "image_url": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80",
-      "price_per_night": 410
+      "created_at": "2026-07-24 20:51:34",
+      "hotel_name": "Le Grand Parisian",
+      "hotel_location": "Paris",
+      "image_url": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80",
+      "price_per_night": 320
+    },
+    {
+      "id": 2,
+      "booking_ref": "SR-50FC183A",
+      "user_id": 14,
+      "hotel_id": 1,
+      "guest_name": "Jane Doe",
+      "check_in": "2202-11-13",
+      "check_out": "2202-11-17",
+      "guests": 2,
+      "total_price": 1280,
+      "status": "confirmed",
+      "created_at": "2026-07-24 20:51:35",
+      "hotel_name": "Le Grand Parisian",
+      "hotel_location": "Paris",
+      "image_url": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80",
+      "price_per_night": 320
     }
   ],
   "_seq": {
-    "users": 1,
+    "users": 19,
     "hotels": 10,
-    "bookings": 1
+    "bookings": 2
   }
 }

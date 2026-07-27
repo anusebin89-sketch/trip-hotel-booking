@@ -8,52 +8,58 @@ const { requireAuth } = require('../middleware/auth');
 const { resetEmail } = require('../services/emailResetService');
 const { increment } = require('../middleware/monitor');
 const { validateResetEmail } = require('../middleware/validation');
-const { validateResetEmail } = require('../middleware/validation');
-const { rateLimiter } = require('../middleware/rateLimiter');
 
-router.post('/register', async (req, res) => {
-  const { name, email, password } = req.body;
+router.post('/register', async (req, res, next) => {
+  try {
+    const { name, email, password } = req.body;
 
-  if (!name || !email || !password) {
-    return res.status(400).json({ error: 'Name, email, and password are required.' });
+    if (!name || !email || !password) {
+      return res.status(400).json({ error: 'Name, email, and password are required.' });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+    }
+    if (db.emailExists(email)) {
+      return res.status(409).json({ error: 'An account with this email already exists.' });
+    }
+
+    const hashed = await bcrypt.hash(password, 10);
+    const user = db.create(name, email, hashed);
+
+    req.session.userId = user.id;
+    req.session.userName = user.name;
+
+    res.status(201).json({ message: 'Account created successfully.', user: { id: user.id, name: user.name, email: user.email } });
+  } catch (err) {
+    next(err);
   }
-  if (password.length < 6) {
-    return res.status(400).json({ error: 'Password must be at least 6 characters.' });
-  }
-  if (db.emailExists(email)) {
-    return res.status(409).json({ error: 'An account with this email already exists.' });
-  }
-
-  const hashed = await bcrypt.hash(password, 10);
-  const user = db.create(name, email, hashed);
-
-  req.session.userId = user.id;
-  req.session.userName = user.name;
-
-  res.status(201).json({ message: 'Account created successfully.', user: { id: user.id, name: user.name, email: user.email } });
 });
 
-router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
+router.post('/login', async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
 
-  if (!email || !password) {
-    return res.status(400).json({ error: 'Email and password are required.' });
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required.' });
+    }
+
+    const user = db.findByEmail(email);
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
+
+    const valid = await bcrypt.compare(password, user.password);
+    if (!valid) {
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
+
+    req.session.userId = user.id;
+    req.session.userName = user.name;
+
+    res.json({ message: 'Logged in successfully.', user: { id: user.id, name: user.name, email: user.email } });
+  } catch (err) {
+    next(err);
   }
-
-  const user = db.findByEmail(email);
-  if (!user) {
-    return res.status(401).json({ error: 'Invalid email or password.' });
-  }
-
-  const valid = await bcrypt.compare(password, user.password);
-  if (!valid) {
-    return res.status(401).json({ error: 'Invalid email or password.' });
-  }
-
-  req.session.userId = user.id;
-  req.session.userName = user.name;
-
-  res.json({ message: 'Logged in successfully.', user: { id: user.id, name: user.name, email: user.email } });
 });
 
 router.post('/logout', (req, res) => {
