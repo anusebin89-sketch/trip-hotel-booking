@@ -1,4 +1,5 @@
 const { v4: uuidv4 } = require('uuid');
+const { logger } = require('./logger');
 
 function requestId(req, res, next) {
   req.id = uuidv4();
@@ -12,7 +13,7 @@ function errorHandler(err, req, res, next) {
   const message = status < 500 ? err.message : 'Internal server error';
 
   if (status >= 500) {
-    console.error({ requestId: req.id, err }, 'Unhandled error');
+    logger.error({ requestId: req.id, message: err.message, stack: err.stack }, 'Unhandled error');
   }
 
   res.status(status).json({ error: message, requestId: req.id });
