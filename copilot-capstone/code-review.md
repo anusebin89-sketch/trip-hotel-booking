@@ -146,7 +146,7 @@ Rationale: reduces risk of leakage and centralizes logging format.
 Question: Do tests cover happy path and edge cases?
 
 Findings:
-- You added unit tests under `copilot_tests/reset-email.unit.test.js` which cover:
+- You added unit tests under `copilot-tests/reset-email.unit.test.js` which cover:
   - success path
   - incorrect password
   - duplicate email scenario
