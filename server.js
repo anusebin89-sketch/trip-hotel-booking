@@ -13,11 +13,12 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrcAttr: ["'unsafe-inline'"],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       imgSrc: ["'self'", 'data:', 'https:'],
       connectSrc: ["'self'"],
-      fontSrc: ["'self'"],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com'],
       objectSrc: ["'none'"],
       frameSrc: ["'none'"],
     },
@@ -47,8 +48,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const isProd = process.env.NODE_ENV === 'production';
+const sessionSecret = process.env.SESSION_SECRET;
+if (isProd && !sessionSecret) {
+  logger.error('SESSION_SECRET must be set in production');
+  throw new Error('SESSION_SECRET is required in production');
+}
+
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'stayred-dev-secret-change-in-prod',
+  secret: sessionSecret || 'stayred-dev-secret-change-in-prod',
   resave: false,
   saveUninitialized: false,
   cookie: {

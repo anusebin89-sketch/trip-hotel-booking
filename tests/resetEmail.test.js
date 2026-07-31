@@ -2,6 +2,7 @@ const request = require('supertest');
 const path = require('path');
 const fs = require('fs');
 const app = require('../app');
+const { _resetForTests: resetRateLimiter } = require('../middleware/rateLimiter');
 
 const DB_PATH = path.join(__dirname, '../database/stayred.json');
 
@@ -10,7 +11,10 @@ function resetDb() {
   fs.writeFileSync(DB_PATH, JSON.stringify(seed, null, 2));
 }
 
-beforeEach(resetDb);
+beforeEach(() => {
+  resetDb();
+  resetRateLimiter();
+});
 afterAll(resetDb);
 
 describe('POST /api/auth/reset-email', () => {
@@ -44,5 +48,19 @@ describe('POST /api/auth/reset-email', () => {
     const res = await agent.post('/api/auth/reset-email').send({ currentPassword: 'pass123', newEmail: 'updated@b.com' });
     expect(res.status).toBe(200);
     expect(res.body.user.email).toBe('updated@b.com');
+  });
+
+  it('rejects with 429 after exceeding the rate limit', async () => {
+    const agent = request.agent(app);
+    await agent.post('/api/auth/register').send({ name: 'A', email: 'a@b.com', password: 'pass123' });
+    await agent.post('/api/auth/login').send({ email: 'a@b.com', password: 'pass123' });
+
+    let lastStatus;
+    for (let i = 0; i < 6; i++) {
+      // Repeated wrong-password attempts so no successful update short-circuits later calls.
+      const res = await agent.post('/api/auth/reset-email').send({ currentPassword: 'wrong', newEmail: 'new@b.com' });
+      lastStatus = res.status;
+    }
+    expect(lastStatus).toBe(429);
   });
 });

@@ -20,5 +20,5 @@ module.exports = defineConfig({
       PORT: '8080',
     },
   },
-  reporter: [['list'], ['json', { outputFile: '/tmp/playwright-results.json' }]],
+  reporter: [['list'], ['json', { outputFile: 'copilot-tests/playwright-results.json' }]],
 });

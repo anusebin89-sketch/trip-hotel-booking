@@ -1,0 +1,287 @@
+assistants:
+  - id: assistant_2
+    assistant_id: fe722f34-a72d-4de7-9e98-3f942c7ac238
+    limit_tool_output_tokens: 30000
+  - id: assistant_3
+    assistant_id: 15ba49c9-93c1-4a78-b3d7-75b69dd2e58a
+    limit_tool_output_tokens: 30000
+  - id: assistant_4
+    assistant_id: d27bd1b1-64ca-4148-a538-e1e88543a894
+    limit_tool_output_tokens: 30000
+
+states:
+  - id: create_code
+    assistant_id: assistant_2
+    next:
+      state_id: pr_review
+    iter_key: csv_extractor.parsed_records
+    task: |-
+      Code Implementation Phase (Batch Loop)
+      - **Assistant ID:** `nodejs-developer-agent`
+      - **Input Mappings:**
+        - `jira_id` = `{{item.jira_id}}`
+        - `pr_name` = `{{item.pr_name}}`
+      - **Execution Actions:**
+        1. Retrieve issue details from Jira for the target `{{item.jira_id}}`.
+        2. Query Confluence Space `capstoneco` for matching design assets or HLDs.
+        3. Pause for Human-in-the-Loop review to approve the Technical Implementation Plan.
+        4. Switch to a new local branch named exactly: `feature/{{item.jira_id}}`.
+        5. Run `claude-code` CLI via the terminal to write/refactor the Node.js implementation.
+        6. Verify the build and pass existing local tests (`npm test`).
+        7. Commit and push code, then open a GitHub Pull Request named exactly:
+           `{{item.jira_id}}_{{item.pr_name}}`
+      - **Outputs Captured:**
+        - `pr_number` (GitHub PR ID)
+        - `target_branch` (e.g., `feature/EPMCDMETST-55138`)
+    output_schema: |-
+      {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "JiraUserStoryApproval",
+        "type": "object",
+        "properties": {
+          "user_story": {
+            "type": "object",
+            "properties": {
+              "summary": { "type": "string" },
+              "general_description": { "type": "string" },
+              "business_value": { "type": "string" },
+              "preconditions": { "type": "string" },
+              "scenarios_of_use": { "type": "string" },
+              "expected_result": { "type": "string" },
+              "affected_areas": { "type": "string" },
+              "acceptance_criteria": { "type": "string" }
+            },
+            "required": [
+              "summary",
+              "general_description",
+              "business_value",
+              "preconditions",
+              "scenarios_of_use",
+              "expected_result",
+              "affected_areas",
+              "acceptance_criteria"
+            ]
+          },
+          "user_approved": {
+            "type": "boolean",
+            "description": "Must be set to true only after the user explicitly reviews and confirms the drafted story."
+          },
+          "jira_ticket_key": {
+            "type": "string",
+            "pattern": "^EPMCDMETST-\\d+$",
+            "description": "The created Jira key following the pattern EPMCDMETST-[Number]"
+          },
+          "creation_success_message": {
+            "type": "string",
+            "description": "Explicit message confirming the successful creation of the ticket."
+          }
+        },
+        "required": ["user_story", "user_approved", "jira_ticket_key", "creation_success_message"]
+      }
+    interrupt_before: true
+    finish_iteration: false
+    resolve_dynamic_values_in_prompt: true
+    result_as_human_message: false
+  - id: pr_review
+    assistant_id: assistant_3
+    iter_key: csv_extractor.parsed_records
+    task: |-
+      PR Review Phase (Batch Loop)
+      - **Input Mappings:**
+        - `pr_number` = `{{create_code[item.index].pr_number}}`
+      - **Execution Actions:**
+        1. Fetch PR changes and diff data from GitHub.
+        2. Audit code patterns against Node.js best practices and security rules.
+        3. Pause for Human-in-the-Loop review to inspect review comments.
+        4. Post inline comments on the GitHub PR via the API and set the review status.
+      - **Outputs Captured:**
+        - `review_status` ("APPROVED" or "CHANGES_REQUESTED")
+    output_schema: |-
+      {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "JiraUserStoryApproval",
+        "type": "object",
+        "properties": {
+          "user_story": {
+            "type": "object",
+            "properties": {
+              "summary": { "type": "string" },
+              "general_description": { "type": "string" },
+              "business_value": { "type": "string" },
+              "preconditions": { "type": "string" },
+              "scenarios_of_use": { "type": "string" },
+              "expected_result": { "type": "string" },
+              "affected_areas": { "type": "string" },
+              "acceptance_criteria": { "type": "string" }
+            },
+            "required": [
+              "summary",
+              "general_description",
+              "business_value",
+              "preconditions",
+              "scenarios_of_use",
+              "expected_result",
+              "affected_areas",
+              "acceptance_criteria"
+            ]
+          },
+          "user_approved": {
+            "type": "boolean",
+            "description": "Must be set to true only after the user explicitly reviews and confirms the drafted story."
+          },
+          "jira_ticket_key": {
+            "type": "string",
+            "pattern": "^EPMCDMETST-\\d+$",
+            "description": "The created Jira key following the pattern EPMCDMETST-[Number]"
+          },
+          "creation_success_message": {
+            "type": "string",
+            "description": "Explicit message confirming the successful creation of the ticket."
+          }
+        },
+        "required": ["user_story", "user_approved", "jira_ticket_key", "creation_success_message"]
+      }
+    interrupt_before: true
+    finish_iteration: false
+    resolve_dynamic_values_in_prompt: true
+    result_as_human_message: false
+    next:
+      state_id: test_automation
+  - id: test_automation
+    assistant_id: assistant_4
+    iter_key: csv_extractor.parsed_records
+    task: |-
+      QA & Test Automation Phase (Batch Loop)
+      - **Execution Condition:** Runs for a row only if `{{pr_review[item.index].review_status}} == 'APPROVED'`
+      - **Input Mappings:**
+        - `jira_id` = `{{item.jira_id}}`
+      - **Execution Actions:**
+        1. Parse the user story requirements and design Gherkin BDD scenarios.
+        2. Pause for Human-in-the-Loop approval of Gherkin specifications.
+        
+        *Branch 1: Unit Testing*
+        3. Checkout local branch `unit_tests`, write unit tests, run execution, and push to GitHub.
+        
+        *Branch 2: Automation Testing*
+        4. Checkout local branch `automation_testing`, generate Playwright integration and functional test scripts, execute (`npx playwright test`), capture logs/HTML report, and push branch to GitHub.
+        
+        *Confluence Report Publishing*
+        5. Publish **two new separate pages** in Confluence Space `capstoneco` under your project's parent test directory:
+           - Page 1: "Test execution summary - Unit tests"
+           - Page 2: "Test execution summary - Functional Tests"
+           - Include markdown/HTML tables with columns: `Sl No.`, `Userstory` (Issue ID + Title), and `Status` (PASSED/FAILED).
+           - Append a QA Sign-off section indicating "GOOD TO GO" (Green) or "NOT GOOD TO GO" (Red).
+        
+        *Atlassian Workflow Automation*
+        6. Transition Jira ticket `{{item.jira_id}}` status based on testing outcomes:
+           - If all tests pass: Transition to **RESOLVE** (or **CLOSE**).
+           - If any tests fail: Transition to **BLOCK** (or keep **OPEN**).
+      - **Outputs Captured:**
+        - `test_run_outcome` ("PASSED" or "FAILED")
+        - `confluence_unit_page_url`
+        - `confluence_functional_page_url`
+    output_schema: |-
+      {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "JiraUserStoryApproval",
+        "type": "object",
+        "properties": {
+          "user_story": {
+            "type": "object",
+            "properties": {
+              "summary": { "type": "string" },
+              "general_description": { "type": "string" },
+              "business_value": { "type": "string" },
+              "preconditions": { "type": "string" },
+              "scenarios_of_use": { "type": "string" },
+              "expected_result": { "type": "string" },
+              "affected_areas": { "type": "string" },
+              "acceptance_criteria": { "type": "string" }
+            },
+            "required": [
+              "summary",
+              "general_description",
+              "business_value",
+              "preconditions",
+              "scenarios_of_use",
+              "expected_result",
+              "affected_areas",
+              "acceptance_criteria"
+            ]
+          },
+          "user_approved": {
+            "type": "boolean",
+            "description": "Must be set to true only after the user explicitly reviews and confirms the drafted story."
+          },
+          "jira_ticket_key": {
+            "type": "string",
+            "pattern": "^EPMCDMETST-\\d+$",
+            "description": "The created Jira key following the pattern EPMCDMETST-[Number]"
+          },
+          "creation_success_message": {
+            "type": "string",
+            "description": "Explicit message confirming the successful creation of the ticket."
+          }
+        },
+        "required": ["user_story", "user_approved", "jira_ticket_key", "creation_success_message"]
+      }
+    interrupt_before: true
+    finish_iteration: false
+    resolve_dynamic_values_in_prompt: true
+    result_as_human_message: false
+    next:
+      state_id: end
+
+meta_states:
+  - type: assistant
+    position:
+      x: 356
+      y: 20
+    is_connected: true
+    selected: false
+    id: create_code
+    measured:
+      width: 256
+      height: 67
+  - type: assistant
+    position:
+      x: 712
+      y: 20
+    is_connected: true
+    selected: false
+    id: pr_review
+    measured:
+      width: 256
+      height: 67
+  - type: assistant
+    position:
+      x: 1068
+      y: 20
+    is_connected: true
+    selected: false
+    id: test_automation
+    measured:
+      width: 256
+      height: 67
+  - id: start
+    type: start
+    is_connected: false
+    position:
+      x: 0
+      y: 20
+    measured:
+      width: 256
+      height: 67
+    data: {}
+    selected: false
+  - id: end
+    type: end
+    is_connected: true
+    position:
+      x: 1424
+      y: 20
+    measured:
+      width: 256
+      height: 67
+    data: {}
+    selected: false

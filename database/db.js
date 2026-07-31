@@ -172,7 +172,7 @@ function getBookingByRef(ref, userId) {
 
 module.exports = {
   // Users
-  createUser, findUserByEmail, findUserById, userEmailExists,
+  createUser, findUserByEmail, findUserById, findUserByIdRaw, updateUserEmail, userEmailExists,
   // Hotels
   getAllHotels, getHotelsByLocation, getHotelById, insertHotel, hotelCount, insertHotelsBulk,
   // Bookings

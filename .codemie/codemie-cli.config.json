@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "activeProfile": "anu_shaji@epam.com",
+  "profiles": {
+    "epam-project-sso": {
+      "name": "epam-project-sso",
+      "provider": "ai-run-sso",
+      "model": "claude-sonnet-4-6",
+      "baseUrl": "https://codemie.lab.epam.com/code-assistant-api",
+      "timeout": 300,
+      "skillsSearchUrl": "https://artifactory.epam.com/artifactory/api/..."
+    }
+  }
+}

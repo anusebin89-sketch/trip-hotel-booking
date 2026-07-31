@@ -1,0 +1,17 @@
+{
+  "issueKey": "EPMCDMETST-57455",
+  "transitionAction": {
+    "id": "21",
+    "name": "Resolve"
+  },
+  "transitionRequestHttpStatus": 204,
+  "statusQueryHttpStatus": 200,
+  "currentStatus": "Resolved",
+  "currentStatusCategory": "Done",
+  "latestStatusChange": {
+    "created": "2026-07-31T11:13:25.826+0000",
+    "author": "Anu Shaji",
+    "from": "Open",
+    "to": "Resolved"
+  }
+}
