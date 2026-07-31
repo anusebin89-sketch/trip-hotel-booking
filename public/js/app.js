@@ -155,7 +155,9 @@ function validateSearchDates(checkIn, checkOut) {
   if (!checkOut) {
     return { message: 'Please select a check-out date', field: 'checkout-search' };
   }
-  if (new Date(checkOut) <= new Date(checkIn)) {
+  const checkInDate = new Date(checkIn);
+  const checkOutDate = new Date(checkOut);
+  if (Number.isNaN(checkInDate.getTime()) || Number.isNaN(checkOutDate.getTime()) || checkOutDate <= checkInDate) {
     return { message: 'Check-out date must be after check-in date', field: 'checkout-search' };
   }
   return null;
@@ -197,6 +199,9 @@ async function searchHotels() {
 
   try {
     const res = await fetch(`/api/hotels?location=${encodeURIComponent(destination)}`);
+    if (!res.ok) {
+      throw new Error(`Hotel search failed with status ${res.status}`);
+    }
     const data = await res.json();
     const hotels = data.hotels || [];
 
@@ -213,6 +218,7 @@ async function searchHotels() {
       grid.innerHTML = hotels.map(h => renderHotelCard(h)).join('');
     }
   } catch (e) {
+    showToast('Unable to load hotels right now. Please try again.', 'error');
     grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
       <p>Something went wrong. Please try again.</p>
     </div>`;

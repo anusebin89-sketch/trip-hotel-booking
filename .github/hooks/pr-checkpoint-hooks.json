@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "SubagentStop": [
+      {
+        "type": "command",
+        "command": "node ./scripts/hooks/pr-checkpoint-gate.cjs",
+        "timeout": 10
+      }
+    ]
+  }
+}
