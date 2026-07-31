@@ -4,11 +4,13 @@ let selectedHotel = null;
 let bookingSearchDates = { checkIn: '', checkOut: '', guests: 1 };
 
 /* ─── INIT ──────────────────────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', async () => {
-  setMinDates();
-  await checkAuth();
-  showPage('home');
-});
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', async () => {
+    setMinDates();
+    await checkAuth();
+    showPage('home');
+  });
+}
 
 function setMinDates() {
   const today = new Date().toISOString().split('T')[0];
@@ -141,6 +143,24 @@ function toggleMobileMenu() {
 }
 
 /* ─── HOTEL SEARCH ───────────────────────────────────────────── */
+/**
+ * Pure validation for the search form's date fields, isolated so it can be
+ * unit tested without a browser/DOM. Returns null when valid, otherwise
+ * { message, field } describing the first invalid field to report/focus.
+ */
+function validateSearchDates(checkIn, checkOut) {
+  if (!checkIn) {
+    return { message: 'Please select a check-in date', field: 'checkin-search' };
+  }
+  if (!checkOut) {
+    return { message: 'Please select a check-out date', field: 'checkout-search' };
+  }
+  if (new Date(checkOut) <= new Date(checkIn)) {
+    return { message: 'Check-out date must be after check-in date', field: 'checkout-search' };
+  }
+  return null;
+}
+
 async function searchHotels() {
   const destination = document.getElementById('destination').value;
   const checkIn = document.getElementById('checkin-search').value;
@@ -150,6 +170,13 @@ async function searchHotels() {
   if (!destination) {
     showToast('Please select a destination', 'error');
     document.getElementById('destination').focus();
+    return;
+  }
+
+  const dateError = validateSearchDates(checkIn, checkOut);
+  if (dateError) {
+    showToast(dateError.message, 'error');
+    document.getElementById(dateError.field).focus();
     return;
   }
 
@@ -670,4 +697,10 @@ function escHtml(str) {
 
 function delay(ms) {
   return new Promise(r => setTimeout(r, ms));
+}
+
+// Node/CommonJS export guard: `module` is undefined in the browser, so this
+// is a no-op there; it only activates under Jest for unit testing.
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { validateSearchDates };
 }
