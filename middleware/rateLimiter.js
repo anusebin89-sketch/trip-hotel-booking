@@ -20,4 +20,8 @@ function rateLimiter(req, res, next) {
   next();
 }
 
-module.exports = { rateLimiter };
+function _resetForTests() {
+  LRU.clear();
+}
+
+module.exports = { rateLimiter, _resetForTests };
